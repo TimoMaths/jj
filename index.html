@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cờ Caro Online - Chơi cùng bạn bè</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Thư viện PeerJS giúp kết nối P2P không cần server riêng -->
+    <script src="https://unpkg.com/peerjs@1.5.2/dist/peerjs.min.js"></script>
+</head>
+<body>
+    <div class="container">
+        <h1>Cờ Caro Online</h1>
+
+        <!-- Khu vực kết nối -->
+        <div id="lobby" class="panel">
+            <div class="room-info">
+                <p>Mã phòng của bạn: <strong id="my-id">Đang tạo...</strong>
+                    <button id="copy-btn" onclick="copyId()">Copy</button>
+                </p>
+            </div>
+            <div class="join-box">
+                <input type="text" id="peer-id-input" placeholder="Nhập mã phòng của bạn bè...">
+                <button onclick="joinGame()">Vào chơi</button>
+            </div>
+            <p id="status">Trạng thái: Chờ người chơi khác kết nối hoặc nhập mã phòng để vào.</p>
+        </div>
+
+        <!-- Khu vực chơi game -->
+        <div id="game-area" class="hidden">
+            <div class="game-header">
+                <span id="player-role">Bạn là: -</span>
+                <span id="turn-indicator">Lượt: -</span>
+                <button onclick="resetGame()" id="reset-btn">Chơi lại</button>
+            </div>
+            <div id="board"></div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
